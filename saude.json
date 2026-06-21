@@ -1,0 +1,36 @@
+{
+  "perfil": {
+    "nome": "Rodrigo Assis",
+    "nascimento": "1975-09-22",
+    "altura": 1.77,
+    "metaPassos": 10000
+  },
+  "registros": [
+    {
+      "data": "2026-06-21",
+      "peso": 95.0,
+      "gorduraPct": 28.5,
+      "massaMuscular": 36.4,
+      "agua": 49.9,
+      "imc": 30.3,
+      "massaOssea": 27.0,
+      "bmr": 1837,
+      "passos": 9331,
+      "distanciaKm": 6.85,
+      "calorias": 458,
+      "andares": 12,
+      "fcMedia": 80,
+      "ecgRitmo": "Sinusal",
+      "corrida": {
+        "distanciaKm": 3.93,
+        "duracaoMin": 47.12,
+        "velKmh": 5.0,
+        "fcMedia": 115,
+        "calorias": 356,
+        "passos": 5128,
+        "ganhoElevM": 63
+      }
+    }
+  ],
+  "_instrucoes": "Adicione novos registros copiando o objeto acima e mudando a data e valores. O app le isto pela raw URL do GitHub. Cada nova pesagem/treino vira uma nova entrada e os graficos de progressao aparecem com 2+ registros."
+}

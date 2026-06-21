@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="40" fill="#0f172a"/>
+  <rect width="192" height="192" rx="40" fill="#1e293b"/>
+  <circle cx="96" cy="96" r="70" fill="none" stroke="#334155" stroke-width="12"/>
+  <circle cx="96" cy="96" r="70" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round"
+    stroke-dasharray="440" stroke-dashoffset="150" transform="rotate(-90 96 96)"/>
+  <text x="96" y="88" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="28" font-weight="700" fill="#f1f5f9">SP</text>
+  <text x="96" y="112" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="13" fill="#94a3b8">SAÚDE</text>
+</svg>

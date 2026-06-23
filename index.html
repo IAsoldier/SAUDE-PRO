@@ -20,43 +20,62 @@
   --safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;overflow:hidden;}
-#app{display:flex;flex-direction:column;height:100dvh;}
+html{height:100%;height:-webkit-fill-available;}
+body{height:100%;height:-webkit-fill-available;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;overflow:hidden;}
+#app{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;overflow:hidden;}
 
 /* TOPBAR */
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 8px;padding-top:calc(10px + var(--safe-top));background:var(--bg2);border-bottom:1px solid var(--border);flex-shrink:0;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 8px;padding-top:calc(10px + var(--safe-top));background:var(--bg2);border-bottom:1px solid var(--border);flex-shrink:0;z-index:10;}
 .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 2s infinite;flex-shrink:0;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.logo-name{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.3px;}
-.logo-sub{font-size:10px;color:var(--text2);}
+.logo-name{font-size:21px;font-weight:800;color:var(--text);letter-spacing:-.3px;}
+.logo-sub{font-size:14px;color:var(--text2);}
 .topbar-right{display:flex;align-items:center;gap:8px;}
-.score-badge{background:linear-gradient(135deg,#854d0e,#ca8a04);border-radius:8px;padding:4px 10px;font-size:11px;font-weight:800;color:#fef08a;}
-.sh-btn{display:flex;align-items:center;gap:4px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.2);border-radius:20px;padding:5px 10px;font-size:11px;font-weight:600;color:var(--accent);cursor:pointer;}
-.bell-wrap{position:relative;cursor:pointer;font-size:19px;}
-.bell-badge{position:absolute;top:-4px;right:-5px;width:15px;height:15px;border-radius:50%;background:var(--red);font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.score-badge{background:linear-gradient(135deg,#854d0e,#ca8a04);border-radius:8px;padding:4px 10px;font-size:15px;font-weight:800;color:#fef08a;}
+.sh-btn{display:flex;align-items:center;gap:4px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.2);border-radius:20px;padding:5px 10px;font-size:15px;font-weight:600;color:var(--accent);cursor:pointer;}
+.bell-wrap{position:relative;cursor:pointer;font-size:25px;}
+.bell-badge{position:absolute;top:-4px;right:-5px;width:15px;height:15px;border-radius:50%;background:var(--red);font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700;}
 
 /* ALERT BAR */
-.alert-bar{background:rgba(153,27,27,.5);border-bottom:1px solid rgba(239,68,68,.3);padding:6px 16px;font-size:11px;color:#fca5a5;flex-shrink:0;}
+.alert-bar{background:rgba(153,27,27,.5);border-bottom:1px solid rgba(239,68,68,.3);padding:6px 16px;font-size:15px;color:#fca5a5;flex-shrink:0;}
 
 /* TAB BAR */
 .tab-bar{display:flex;overflow-x:auto;background:var(--bg2);border-bottom:1px solid var(--border);flex-shrink:0;-webkit-overflow-scrolling:touch;}
 .tab-bar::-webkit-scrollbar{display:none;}
-.tab-btn{flex-shrink:0;padding:10px 14px;font-size:11px;font-weight:600;color:var(--text3);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:.15s;}
+.tab-btn{flex-shrink:0;padding:10px 14px;font-size:15px;font-weight:600;color:var(--text3);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:.15s;}
 .tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
 
-/* SCROLL */
-.scroll-area{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:12px 12px 24px;}
+/* SCROLL — chave do layout */
+.scroll-area{
+  flex:1 1 0;
+  overflow-y:scroll;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  padding:12px 12px 100px;
+  min-height:0;
+  max-height:100%;
+  overscroll-behavior-y:contain;
+  touch-action:pan-y;
+  will-change:scroll-position;
+  -webkit-transform:translateZ(0);
+  transform:translateZ(0);
+}
 .scroll-area::-webkit-scrollbar{display:none;}
 
+/* Garante que filhos não bloqueiam o scroll */
+.scroll-area *{touch-action:pan-y pinch-zoom;}
+.scroll-area input,.scroll-area textarea,.scroll-area select{touch-action:manipulation;}
+.scroll-area canvas{touch-action:none;}
+
 /* BOTTOM NAV */
-.bottom-nav{display:flex;background:var(--bg2);border-top:1px solid var(--border);padding-bottom:var(--safe-bot);flex-shrink:0;}
-.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;cursor:pointer;color:var(--text3);font-size:9px;font-weight:600;transition:.15s;}
+.bottom-nav{display:flex;background:var(--bg2);border-top:1px solid var(--border);padding-bottom:var(--safe-bot);flex-shrink:0;z-index:10;}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;cursor:pointer;color:var(--text3);font-size:13px;font-weight:600;transition:.15s;}
 .nav-item svg{width:20px;height:20px;}
 .nav-item.active{color:var(--accent);}
 .nav-item:active{transform:scale(.88);}
 
 /* PAGES */
-.page{display:none;}.page.active{display:block;}
+.page{display:none;width:100%;}.page.active{display:block;}
 
 /* CARDS */
 .card{background:var(--bg2);border-radius:var(--radius);border:1px solid var(--border);padding:14px 16px;margin-bottom:10px;}
@@ -69,8 +88,8 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 
 /* SECTION */
 .sec{margin-bottom:14px;}
-.sec-title{font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;}
-.sec-action{font-size:11px;color:var(--accent);font-weight:600;cursor:pointer;text-transform:none;letter-spacing:0;}
+.sec-title{font-size:14px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;}
+.sec-action{font-size:15px;color:var(--accent);font-weight:600;cursor:pointer;text-transform:none;letter-spacing:0;}
 
 /* METRICS */
 .mgrid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
@@ -84,15 +103,15 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 .mc.purple::before{background:var(--purple);}
 .mc.teal::before{background:var(--teal);}
 .mc.pink::before{background:var(--pink);}
-.mc-label{font-size:9px;color:var(--text2);margin-bottom:2px;text-transform:uppercase;letter-spacing:.04em;}
-.mc-val{font-size:22px;font-weight:800;color:var(--text);line-height:1;}
-.mc-unit{font-size:10px;color:var(--text2);font-weight:400;}
-.mc-sub{font-size:9px;color:var(--text3);margin-top:2px;}
-.mc-delta{font-size:9px;margin-top:3px;}
+.mc-label{font-size:13px;color:var(--text2);margin-bottom:2px;text-transform:uppercase;letter-spacing:.04em;}
+.mc-val{font-size:30px;font-weight:800;color:var(--text);line-height:1;}
+.mc-unit{font-size:14px;color:var(--text2);font-weight:400;}
+.mc-sub{font-size:13px;color:var(--text3);margin-top:2px;}
+.mc-delta{font-size:13px;margin-top:3px;}
 .d-up{color:var(--red);}.d-dn{color:var(--green);}
 
 /* PILLS */
-.pill{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 7px;border-radius:20px;}
 .pill-ok{background:rgba(74,222,128,.15);color:var(--green);}
 .pill-warn{background:rgba(251,191,36,.15);color:var(--amber);}
 .pill-bad{background:rgba(248,113,113,.15);color:var(--red);}
@@ -104,23 +123,23 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 .ring-wrap{position:relative;width:82px;height:82px;flex-shrink:0;}
 .ring-wrap svg{transform:rotate(-90deg);}
 .ring-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
-.ring-pct{font-size:14px;font-weight:800;}
-.ring-lbl{font-size:8px;color:var(--text2);}
+.ring-pct{font-size:20px;font-weight:800;}
+.ring-lbl{font-size:11px;color:var(--text2);}
 .hero-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
-.hchip{font-size:10px;color:var(--text);background:var(--bg3);border-radius:5px;padding:2px 7px;}
+.hchip{font-size:14px;color:var(--text);background:var(--bg3);border-radius:5px;padding:2px 7px;}
 .hchip b{color:var(--accent);}
 
 /* PROGRESS BARS */
 .prog-row{margin-bottom:10px;}
 .prog-hd{display:flex;justify-content:space-between;margin-bottom:3px;}
-.prog-lbl{font-size:11px;color:var(--text);}
-.prog-val{font-size:10px;color:var(--text2);}
+.prog-lbl{font-size:15px;color:var(--text);}
+.prog-val{font-size:14px;color:var(--text2);}
 .prog-bg{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;}
 .prog-fill{height:100%;border-radius:3px;transition:width .8s ease;}
 
 /* CHART */
 .chart-card{background:var(--bg2);border-radius:var(--radius);padding:14px 16px;border:1px solid var(--border);margin-bottom:10px;}
-.chart-card h3{font-size:12px;font-weight:700;color:var(--text);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.chart-card h3{font-size:16px;font-weight:700;color:var(--text);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
 .chart-wrap{position:relative;height:160px;}
 
 /* LAB CARDS */
@@ -128,20 +147,20 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 .lab-card.bad{background:rgba(127,29,29,.2);border-color:rgba(239,68,68,.35);}
 .lab-card.warn{background:rgba(120,53,15,.2);border-color:rgba(245,158,11,.3);}
 .lab-card.good{background:rgba(6,78,59,.15);border-color:rgba(52,211,153,.25);}
-.lab-icon{font-size:20px;flex-shrink:0;margin-top:1px;}
-.lab-name{font-size:12px;font-weight:700;color:var(--text);}
-.lab-val{font-size:18px;font-weight:800;line-height:1;margin:2px 0;}
-.lab-ref{font-size:10px;color:var(--text3);margin-top:1px;}
-.lab-note{font-size:10px;color:var(--text2);margin-top:4px;line-height:1.5;}
+.lab-icon{font-size:29px;flex-shrink:0;margin-top:1px;}
+.lab-name{font-size:16px;font-weight:700;color:var(--text);}
+.lab-val{font-size:25px;font-weight:800;line-height:1;margin:2px 0;}
+.lab-ref{font-size:14px;color:var(--text3);margin-top:1px;}
+.lab-note{font-size:14px;color:var(--text2);margin-top:4px;line-height:1.5;}
 
 /* EXAM TREND */
 .trend-dots{display:flex;align-items:center;gap:3px;margin-top:5px;}
 .trend-dot{width:6px;height:6px;border-radius:50%;}
-.trend-lbl{font-size:8px;color:var(--text3);}
+.trend-lbl{font-size:11px;color:var(--text3);}
 
 /* ALARM */
 .alarm-row{background:var(--bg2);border-radius:var(--radius-sm);border:1px solid var(--border);padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
-.alarm-ic{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.alarm-ic{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
 .ai-blue{background:rgba(56,189,248,.15);}
 .ai-green{background:rgba(74,222,128,.15);}
 .ai-amber{background:rgba(251,191,36,.15);}
@@ -149,8 +168,8 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 .ai-teal{background:rgba(45,212,191,.15);}
 .ai-red{background:rgba(248,113,113,.15);}
 .alarm-info{flex:1;min-width:0;}
-.alarm-name{font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.alarm-time{font-size:10px;color:var(--text2);}
+.alarm-name{font-size:16px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.alarm-time{font-size:14px;color:var(--text2);}
 .toggle{position:relative;width:38px;height:20px;cursor:pointer;flex-shrink:0;}
 .toggle input{display:none;}
 .tslider{position:absolute;inset:0;border-radius:10px;background:var(--bg3);transition:.2s;}
@@ -160,23 +179,23 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 
 /* FORM */
 .form-group{margin-bottom:10px;}
-.form-label{font-size:10px;color:var(--text2);margin-bottom:4px;display:block;text-transform:uppercase;letter-spacing:.04em;}
-.form-input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;padding:9px 11px;outline:none;transition:border-color .15s;-webkit-appearance:none;appearance:none;}
+.form-label{font-size:14px;color:var(--text2);margin-bottom:4px;display:block;text-transform:uppercase;letter-spacing:.04em;}
+.form-input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:20px;padding:9px 11px;outline:none;transition:border-color .15s;-webkit-appearance:none;appearance:none;}
 .form-input:focus{border-color:var(--accent);}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.btn-primary{width:100%;background:var(--accent);color:#020817;font-size:13px;font-weight:800;border:none;border-radius:var(--radius-sm);padding:12px;cursor:pointer;transition:.15s;}
+.btn-primary{width:100%;background:var(--accent);color:#020817;font-size:18px;font-weight:800;border:none;border-radius:var(--radius-sm);padding:12px;cursor:pointer;transition:.15s;}
 .btn-primary:active{transform:scale(.97);opacity:.9;}
-.btn-sec{width:100%;background:transparent;color:var(--accent);font-size:12px;font-weight:700;border:1.5px solid var(--accent);border-radius:var(--radius-sm);padding:10px;cursor:pointer;margin-top:7px;}
-.btn-ghost{background:transparent;color:var(--text2);font-size:11px;border:1px solid var(--border);border-radius:6px;padding:5px 10px;cursor:pointer;}
-.btn-danger{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.3);border-radius:6px;padding:5px 10px;font-size:11px;cursor:pointer;}
+.btn-sec{width:100%;background:transparent;color:var(--accent);font-size:16px;font-weight:700;border:1.5px solid var(--accent);border-radius:var(--radius-sm);padding:10px;cursor:pointer;margin-top:7px;}
+.btn-ghost{background:transparent;color:var(--text2);font-size:15px;border:1px solid var(--border);border-radius:6px;padding:5px 10px;cursor:pointer;}
+.btn-danger{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.3);border-radius:6px;padding:5px 10px;font-size:15px;cursor:pointer;}
 
 /* WEEK SCROLL */
 .week-scroll{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;}
 .week-scroll::-webkit-scrollbar{display:none;}
 .day-card{flex-shrink:0;width:80px;background:var(--bg2);border-radius:var(--radius-sm);padding:8px 6px;border:1px solid var(--border);text-align:center;}
 .day-card.today{border-color:var(--accent);background:rgba(56,189,248,.06);}
-.day-name{font-size:10px;color:var(--text2);margin-bottom:4px;font-weight:700;}
-.dbadge{font-size:8px;padding:2px 5px;border-radius:3px;margin-bottom:2px;display:block;line-height:1.5;}
+.day-name{font-size:14px;color:var(--text2);margin-bottom:4px;font-weight:700;}
+.dbadge{font-size:11px;padding:2px 5px;border-radius:3px;margin-bottom:2px;display:block;line-height:1.5;}
 .db-musc{background:rgba(192,132,252,.2);color:var(--purple);}
 .db-z2{background:rgba(56,189,248,.15);color:var(--accent);}
 .db-hiit{background:rgba(248,113,113,.15);color:var(--red);}
@@ -186,28 +205,28 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 
 /* EXERCISE CARD */
 .ex-card{background:var(--bg3);border-radius:var(--radius-sm);padding:11px 13px;margin-bottom:6px;}
-.ex-name{font-size:13px;font-weight:600;color:var(--text);display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
-.ex-sets{font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0;}
-.ex-desc{font-size:10px;color:var(--text2);margin-top:4px;line-height:1.5;}
+.ex-name{font-size:18px;font-weight:600;color:var(--text);display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.ex-sets{font-size:15px;font-weight:700;color:var(--accent);flex-shrink:0;}
+.ex-desc{font-size:14px;color:var(--text2);margin-top:4px;line-height:1.5;}
 
 /* SUPP */
 .supp-row{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;background:var(--bg2);border:1px solid;border-radius:var(--radius-sm);margin-bottom:6px;}
 .supp-row.p-alta{border-color:rgba(239,68,68,.3);background:rgba(127,29,29,.15);}
 .supp-row.p-media{border-color:rgba(245,158,11,.25);background:rgba(120,53,15,.15);}
 .supp-row.p-baixa{border-color:var(--border);}
-.supp-ic{font-size:18px;flex-shrink:0;}
-.supp-name{font-size:12px;font-weight:700;color:var(--text);}
-.supp-dose{font-size:10px;color:var(--accent);margin-top:1px;}
-.supp-why{font-size:10px;color:var(--text2);margin-top:2px;line-height:1.5;}
+.supp-ic{font-size:25px;flex-shrink:0;}
+.supp-name{font-size:16px;font-weight:700;color:var(--text);}
+.supp-dose{font-size:14px;color:var(--accent);margin-top:1px;}
+.supp-why{font-size:14px;color:var(--text2);margin-top:2px;line-height:1.5;}
 
 /* PRIORITY */
 .prio-card{border-radius:var(--radius-sm);border:1px solid;padding:12px;margin-bottom:7px;display:flex;gap:10px;}
 .prio-card.alta{border-color:rgba(239,68,68,.35);background:rgba(127,29,29,.2);}
 .prio-card.media{border-color:rgba(245,158,11,.3);background:rgba(120,53,15,.15);}
 .prio-card.baixa{border-color:var(--border);background:var(--bg2);}
-.prio-num{width:24px;height:24px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--text);flex-shrink:0;}
-.prio-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;}
-.prio-txt{font-size:11px;color:var(--text2);line-height:1.5;}
+.prio-num{width:24px;height:24px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:var(--text);flex-shrink:0;}
+.prio-title{font-size:18px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.prio-txt{font-size:15px;color:var(--text2);line-height:1.5;}
 
 /* MODAL */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
@@ -215,47 +234,47 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 .modal{background:var(--bg2);border-radius:var(--radius) var(--radius) 0 0;padding:18px 16px;padding-bottom:calc(18px + var(--safe-bot));width:100%;max-width:500px;max-height:88vh;overflow-y:auto;transform:translateY(24px);transition:transform .2s;}
 .modal-overlay.open .modal{transform:translateY(0);}
 .modal-handle{width:34px;height:4px;background:var(--bg3);border-radius:2px;margin:0 auto 14px;}
-.modal h2{font-size:15px;font-weight:800;margin-bottom:14px;}
+.modal h2{font-size:21px;font-weight:800;margin-bottom:14px;}
 
 /* TOAST */
-.toast{position:fixed;bottom:calc(68px + var(--safe-bot));left:50%;transform:translateX(-50%) translateY(14px);background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 16px;font-size:12px;color:var(--text);z-index:200;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 30px rgba(0,0,0,.5);}
+.toast{position:fixed;bottom:calc(68px + var(--safe-bot));left:50%;transform:translateX(-50%) translateY(14px);background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 16px;font-size:16px;color:var(--text);z-index:200;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 30px rgba(0,0,0,.5);}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
 /* INSTALL */
 .install-banner{background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(192,132,252,.08));border:1px solid rgba(56,189,248,.2);border-radius:var(--radius);padding:12px;margin-bottom:10px;display:none;align-items:center;gap:11px;}
-.btn-install{background:var(--accent);color:#020817;font-size:11px;font-weight:800;border:none;border-radius:7px;padding:7px 12px;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.btn-install{background:var(--accent);color:#020817;font-size:15px;font-weight:800;border:none;border-radius:7px;padding:7px 12px;cursor:pointer;white-space:nowrap;flex-shrink:0;}
 
 /* SH PANEL */
 .sh-panel{border-radius:var(--radius);border:1px solid rgba(56,189,248,.2);padding:14px;margin-bottom:10px;background:linear-gradient(135deg,rgba(56,189,248,.05),rgba(192,132,252,.05));}
 .sh-metric{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);}
 .sh-metric:last-child{border-bottom:none;padding-bottom:0;}
-.sh-label{font-size:11px;color:var(--text2);}
-.sh-val{font-size:14px;font-weight:700;color:var(--text);}
-.sh-sub{font-size:9px;color:var(--text3);text-align:right;}
+.sh-label{font-size:15px;color:var(--text2);}
+.sh-val{font-size:20px;font-weight:700;color:var(--text);}
+.sh-sub{font-size:13px;color:var(--text3);text-align:right;}
 
 /* AGE CHART */
 .age-bar{display:flex;align-items:flex-end;gap:2px;height:60px;margin:8px 0;}
 .age-bar-col{flex:1;border-radius:2px 2px 0 0;min-height:4px;transition:height .5s ease;}
 .age-labels{display:flex;gap:2px;}
-.age-label{flex:1;font-size:7px;color:var(--text3);text-align:center;overflow:hidden;}
+.age-label{flex:1;font-size:10px;color:var(--text3);text-align:center;overflow:hidden;}
 
 /* NUTRI */
 .nutri-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 13px;margin-bottom:6px;}
-.nutri-title{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:3px;}
-.nutri-desc{font-size:11px;color:var(--text2);line-height:1.6;}
+.nutri-title{font-size:16px;font-weight:700;color:var(--accent);margin-bottom:3px;}
+.nutri-desc{font-size:15px;color:var(--text2);line-height:1.6;}
 .meal-row{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);}
 .meal-row:last-child{border-bottom:none;}
-.meal-time{font-size:10px;color:var(--text3);width:28px;flex-shrink:0;font-family:monospace;padding-top:1px;}
-.meal-desc{font-size:11px;color:var(--text);flex:1;line-height:1.4;}
-.meal-kcal{font-size:10px;color:var(--text3);flex-shrink:0;}
+.meal-time{font-size:14px;color:var(--text3);width:28px;flex-shrink:0;font-family:monospace;padding-top:1px;}
+.meal-desc{font-size:15px;color:var(--text);flex:1;line-height:1.4;}
+.meal-kcal{font-size:14px;color:var(--text3);flex-shrink:0;}
 
 /* CARDIAC */
 .cardiac-card{border-radius:var(--radius-sm);border:1px solid;padding:12px;margin-bottom:6px;}
 .cardiac-ok{border-color:rgba(52,211,153,.3);background:rgba(6,78,59,.15);}
 .cardiac-warn{border-color:rgba(245,158,11,.35);background:rgba(120,53,15,.2);}
 .cardiac-info{border-color:rgba(56,189,248,.25);background:rgba(7,89,133,.15);}
-.cardiac-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;display:flex;justify-content:space-between;align-items:center;}
-.cardiac-desc{font-size:11px;color:var(--text2);line-height:1.5;}
+.cardiac-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:3px;display:flex;justify-content:space-between;align-items:center;}
+.cardiac-desc{font-size:15px;color:var(--text2);line-height:1.5;}
 
 /* APK BADGE */
 .apk-card{background:linear-gradient(135deg,rgba(192,132,252,.08),rgba(45,212,191,.08));border:1px solid rgba(192,132,252,.2);border-radius:var(--radius);padding:14px;margin-top:14px;}
@@ -297,7 +316,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
   <div class="tab-btn" onclick="goTab('suplem',this)">💊 Suplementos</div>
   <div class="tab-btn" onclick="goTab('exames',this)">📊 Exames</div>
   <div class="tab-btn" onclick="goTab('cardio',this)">❤️ Cardio</div>
-  <div class="tab-btn" onclick="goTab('prog',this)">📈 Progressão</div>
+</div>
 </div>
 
 <!-- SCROLL -->
@@ -306,8 +325,8 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 <!-- ===== CORPO ===== -->
 <div class="page active" id="tab-corpo">
   <div class="install-banner" id="installBanner">
-    <span style="font-size:22px;">📱</span>
-    <div style="flex:1;font-size:11px;"><strong style="color:var(--text);display:block;">Instalar no dispositivo</strong><span style="color:var(--text2);">Acesso rápido, offline e notificações.</span></div>
+    <span style="font-size:30px;">📱</span>
+    <div style="flex:1;font-size:15px;"><strong style="color:var(--text);display:block;">Instalar no dispositivo</strong><span style="color:var(--text2);">Acesso rápido, offline e notificações.</span></div>
     <button class="btn-install" onclick="installApp()">Instalar</button>
   </div>
 
@@ -321,9 +340,9 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
       <div class="ring-center"><div class="ring-pct" id="dayPct">–</div><div class="ring-lbl">do dia</div></div>
     </div>
     <div style="flex:1;">
-      <div style="font-size:10px;color:var(--text2);" id="heroGreeting">Bom dia,</div>
-      <div style="font-size:18px;font-weight:800;">Rodrigo</div>
-      <div style="font-size:10px;color:var(--text2);margin-top:2px;line-height:1.4;" id="heroMotive">–</div>
+      <div style="font-size:14px;color:var(--text2);" id="heroGreeting">Bom dia,</div>
+      <div style="font-size:25px;font-weight:800;">Rodrigo</div>
+      <div style="font-size:14px;color:var(--text2);margin-top:2px;line-height:1.4;" id="heroMotive">–</div>
       <div class="hero-chips">
         <div class="hchip"><b id="hcPeso">94,7</b>kg</div>
         <div class="hchip"><b id="hcGord">29,6</b>% gord</div>
@@ -336,7 +355,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
   <!-- Samsung Health panel -->
   <div class="sh-panel" id="shPanel" style="display:none;">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-      <span style="font-size:12px;font-weight:700;color:var(--accent);">📊 Samsung Health</span>
+      <span style="font-size:16px;font-weight:700;color:var(--accent);">📊 Samsung Health</span>
       <span class="pill pill-ok" id="shSync">–</span>
     </div>
     <div class="sh-metric"><span class="sh-label">👣 Passos</span><div style="text-align:right;"><div class="sh-val" id="shSteps">–</div><div class="sh-sub">meta 10.000</div></div></div>
@@ -345,7 +364,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
     <div class="sh-metric"><span class="sh-label">😴 Sono</span><div style="text-align:right;"><div class="sh-val" id="shSleep">–</div><div class="sh-sub">horas</div></div></div>
     <div class="sh-metric"><span class="sh-label">🔬 AGE Score</span><div style="text-align:right;"><div class="sh-val" id="shAge">415</div><div class="sh-sub">moderado (408–424)</div></div></div>
     <div style="margin-top:10px;">
-      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text2);margin-bottom:3px;"><span>Passos</span><span id="shStepsPct">0%</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--text2);margin-bottom:3px;"><span>Passos</span><span id="shStepsPct">0%</span></div>
       <div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;"><div id="shStepsFill" style="height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .7s;width:0%"></div></div>
     </div>
     <button class="btn-sec" style="margin-top:10px;padding:8px;" onclick="openModal('modalImport')">↻ Atualizar dados</button>
@@ -386,17 +405,17 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
     <div class="sec-title">🔬 AGE Score — Glicação Tissular (Samsung Watch 7)</div>
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <span style="font-size:12px;color:var(--text2);">Mar/2025 → Jun/2026 · 117 medições</span>
+        <span style="font-size:16px;color:var(--text2);">Mar/2025 → Jun/2026 · 117 medições</span>
         <span class="pill pill-warn">415 · Moderado</span>
       </div>
       <div class="age-bar" id="ageBar"></div>
       <div class="age-labels" id="ageLabels"></div>
-      <div style="display:flex;gap:12px;margin-top:8px;font-size:10px;">
+      <div style="display:flex;gap:12px;margin-top:8px;font-size:14px;">
         <span style="color:var(--green);">● &lt;408 Bom</span>
         <span style="color:var(--amber);">● 408–424 Moderado</span>
         <span style="color:var(--red);">● &gt;424 Elevado</span>
       </div>
-      <div style="font-size:10px;color:var(--amber);margin-top:6px;">⚠️ Correlaciona com dano glicêmico acumulado. Perda de peso + controle glicêmico reduz o score.</div>
+      <div style="font-size:14px;color:var(--amber);margin-top:6px;">⚠️ Correlaciona com dano glicêmico acumulado. Perda de peso + controle glicêmico reduz o score.</div>
     </div>
   </div>
 
@@ -416,22 +435,30 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 <!-- ===== DIÁRIO ===== -->
 <div class="page" id="tab-diario">
   <div class="chart-card">
-    <h3>📉 Evolução do Peso (kg) <span id="pesoDelta" style="font-size:11px;color:var(--green);"></span></h3>
+    <h3>📉 Evolução do Peso (kg) <span id="pesoDelta" style="font-size:15px;color:var(--green);"></span></h3>
     <div class="chart-wrap"><canvas id="cPeso" role="img" aria-label="Peso ao longo do tempo"></canvas></div>
   </div>
   <div class="chart-card">
-    <h3>🔥 % Gordura Corporal</h3>
-    <div class="chart-wrap"><canvas id="cGord" role="img" aria-label="Gordura ao longo do tempo"></canvas></div>
+    <h3>🔥 % Gordura × % Magra</h3>
+    <div class="chart-wrap"><canvas id="cGord" role="img" aria-label="Gordura e magra ao longo do tempo"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <h3>🔬 AGE Score — Glicação <span id="ageDelta" style="font-size:15px;"></span></h3>
+    <div class="chart-wrap"><canvas id="cAgeDiario" role="img" aria-label="AGE ao longo do tempo"></canvas></div>
   </div>
   <div class="card">
-    <div style="font-size:13px;font-weight:800;margin-bottom:12px;">📝 Registro de hoje — <span id="todayDate"></span> <span id="todayCheck" style="font-size:11px;color:var(--green);"></span></div>
+    <div style="font-size:18px;font-weight:800;margin-bottom:12px;">📝 Registro de hoje — <span id="todayDate"></span> <span id="todayCheck" style="font-size:15px;color:var(--green);"></span></div>
     <div class="form-row">
       <div class="form-group"><label class="form-label">Peso (kg)</label><input type="number" step="0.1" class="form-input" id="iPeso" placeholder="94,7" oninput="calcImc()"></div>
+      <div class="form-group"><label class="form-label">IMC (automático)</label><input type="number" step="0.01" class="form-input" id="iImc" readonly placeholder="30,3"></div>
+    </div>
+    <div class="form-row">
       <div class="form-group"><label class="form-label">% Gordura</label><input type="number" step="0.1" class="form-input" id="iGord" placeholder="29,6"></div>
+      <div class="form-group"><label class="form-label">% Magra</label><input type="number" step="0.1" class="form-input" id="iMagraPct" placeholder="62,4"></div>
     </div>
     <div class="form-row">
       <div class="form-group"><label class="form-label">Massa Magra (kg)</label><input type="number" step="0.1" class="form-input" id="iMagra" placeholder="59,2"></div>
-      <div class="form-group"><label class="form-label">IMC (auto)</label><input type="number" step="0.01" class="form-input" id="iImc" readonly placeholder="30,3"></div>
+      <div class="form-group"><label class="form-label">🔬 AGE Score</label><input type="number" step="1" class="form-input" id="iAge" placeholder="415"></div>
     </div>
     <div class="form-group">
       <label class="form-label">Como você está hoje</label>
@@ -442,7 +469,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
   </div>
   <div class="card" id="histCard">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <span style="font-size:13px;font-weight:700;">📅 Histórico</span>
+      <span style="font-size:18px;font-weight:700;">📅 Histórico</span>
       <button class="btn-danger" onclick="clearHist()">Limpar</button>
     </div>
     <div id="histList" style="max-height:280px;overflow-y:auto;"></div>
@@ -453,15 +480,15 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 <div class="page" id="tab-exerc">
   <!-- Sub nav -->
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;background:var(--bg2);border-radius:var(--radius);padding:5px;border:1px solid var(--border);margin-bottom:10px;">
-    <button onclick="goExSub('hoje',this)" id="exSub-hoje" class="tab-btn active" style="border-radius:9px;padding:8px;font-size:11px;background:var(--accent);color:#020817;border-bottom:none;">🏋️ Hoje</button>
-    <button onclick="goExSub('plano',this)" id="exSub-plano" class="tab-btn" style="border-radius:9px;padding:8px;font-size:11px;background:transparent;color:var(--text2);border-bottom:none;">📋 Plano</button>
-    <button onclick="goExSub('hist',this)" id="exSub-hist" class="tab-btn" style="border-radius:9px;padding:8px;font-size:11px;background:transparent;color:var(--text2);border-bottom:none;">📅 Histórico</button>
+    <button onclick="goExSub('hoje',this)" id="exSub-hoje" class="tab-btn active" style="border-radius:9px;padding:8px;font-size:15px;background:var(--accent);color:#020817;border-bottom:none;">🏋️ Hoje</button>
+    <button onclick="goExSub('plano',this)" id="exSub-plano" class="tab-btn" style="border-radius:9px;padding:8px;font-size:15px;background:transparent;color:var(--text2);border-bottom:none;">📋 Plano</button>
+    <button onclick="goExSub('hist',this)" id="exSub-hist" class="tab-btn" style="border-radius:9px;padding:8px;font-size:15px;background:transparent;color:var(--text2);border-bottom:none;">📅 Histórico</button>
   </div>
 
   <div id="exSub-hoje-content">
     <div class="card-blue" id="planoHojeCard"></div>
     <div class="card">
-      <div style="font-size:13px;font-weight:800;margin-bottom:12px;">📝 Registrar treino de hoje <span id="woCheck" style="font-size:11px;color:var(--green);"></span></div>
+      <div style="font-size:18px;font-weight:800;margin-bottom:12px;">📝 Registrar treino de hoje <span id="woCheck" style="font-size:15px;color:var(--green);"></span></div>
       <div class="form-group">
         <label class="form-label">Tipo de treino</label>
         <div style="display:flex;flex-wrap:wrap;gap:5px;" id="tipoOpts"></div>
@@ -481,7 +508,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
   </div>
 
   <div id="exSub-plano-content" style="display:none;">
-    <div class="card-blue" style="font-size:11px;color:#93c5fd;margin-bottom:10px;">Plano periodizado: controle glicêmico + recomposição corporal (59→70kg massa magra) + elevação de testosterona. 50 anos — recuperação é tão importante quanto o treino.</div>
+    <div class="card-blue" style="font-size:15px;color:#93c5fd;margin-bottom:10px;">Plano periodizado: controle glicêmico + recomposição corporal (59→70kg massa magra) + elevação de testosterona. 50 anos — recuperação é tão importante quanto o treino.</div>
     <div style="display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;" id="diaSelector"></div>
     <div id="diaDetalhe"></div>
   </div>
@@ -492,11 +519,11 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
       <div class="chart-wrap"><canvas id="cFreq" role="img" aria-label="Frequência de treinos"></canvas></div>
     </div>
     <div class="card" id="woHistCard">
-      <div style="font-size:13px;font-weight:700;margin-bottom:10px;">Últimos treinos</div>
+      <div style="font-size:18px;font-weight:700;margin-bottom:10px;">Últimos treinos</div>
       <div id="woHistList" style="max-height:320px;overflow-y:auto;"></div>
       <div class="card-sm" style="margin-top:10px;">
-        <div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:6px;">📊 Estatísticas</div>
-        <div id="woStats" style="font-size:11px;color:var(--text2);"></div>
+        <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;">📊 Estatísticas</div>
+        <div id="woStats" style="font-size:15px;color:var(--text2);"></div>
       </div>
     </div>
   </div>
@@ -504,24 +531,24 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 
 <!-- ===== PLANO ===== -->
 <div class="page" id="tab-plano">
-  <div class="card-blue" style="margin-bottom:10px;font-size:11px;color:#93c5fd;">Plano integrado: composição corporal + exames + achados cardíacos · Jun/2026 · 50 anos</div>
+  <div class="card-blue" style="margin-bottom:10px;font-size:15px;color:#93c5fd;">Plano integrado: composição corporal + exames + achados cardíacos · Jun/2026 · 50 anos</div>
   <div id="planoList"></div>
 </div>
 
 <!-- ===== NUTRIÇÃO ===== -->
 <div class="page" id="tab-nutri">
   <div class="card-red" style="margin-bottom:10px;">
-    <div style="font-size:13px;font-weight:700;color:#fca5a5;margin-bottom:4px;">🎯 Objetivo: reverter pré-diabetes + recomposição corporal</div>
-    <div style="font-size:11px;color:#fcd6d6;line-height:1.6;">29,6% gordura + glicose elevada 5 anos + AGE moderado. A dieta tem mais impacto que qualquer suplemento nos seus marcadores.</div>
+    <div style="font-size:18px;font-weight:700;color:#fca5a5;margin-bottom:4px;">🎯 Objetivo: reverter pré-diabetes + recomposição corporal</div>
+    <div style="font-size:15px;color:#fcd6d6;line-height:1.6;">29,6% gordura + glicose elevada 5 anos + AGE moderado. A dieta tem mais impacto que qualquer suplemento nos seus marcadores.</div>
   </div>
   <div id="nutriList"></div>
   <div class="card">
-    <div style="font-size:13px;font-weight:700;margin-bottom:10px;">🍽️ Exemplo de dia alimentar (~1.970 kcal)</div>
+    <div style="font-size:18px;font-weight:700;margin-bottom:10px;">🍽️ Exemplo de dia alimentar (~1.970 kcal)</div>
     <div id="refeicoesList"></div>
   </div>
   <div class="card-red" style="margin-top:2px;">
-    <div style="font-size:12px;font-weight:700;color:#fca5a5;margin-bottom:4px;">🚫 Eliminar completamente</div>
-    <div style="font-size:11px;color:#fcd6d6;line-height:1.7;">
+    <div style="font-size:16px;font-weight:700;color:#fca5a5;margin-bottom:4px;">🚫 Eliminar completamente</div>
+    <div style="font-size:15px;color:#fcd6d6;line-height:1.7;">
       <b>Álcool:</b> eleva ácido úrico, piora PA noturna, destrói testosterona, interrompe sono profundo.<br>
       <b>Frutose livre:</b> causa direta de ácido úrico alto e gordura hepática.<br>
       <b>Pão/arroz brancos, sucos, doces:</b> picos glicêmicos = dano endotelial acumulado.
@@ -531,7 +558,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 
 <!-- ===== SUPLEMENTOS ===== -->
 <div class="page" id="tab-suplem">
-  <div class="card-amber" style="margin-bottom:10px;font-size:11px;color:#fde68a;">
+  <div class="card-amber" style="margin-bottom:10px;font-size:15px;color:#fde68a;">
     ⚠️ <strong>Berberina + Glifage:</strong> efeito aditivo na glicemia. Iniciar com 250mg e confirmar com médico antes de aumentar. Monitorar glicose diariamente nas primeiras 2 semanas.
   </div>
   <div id="suplList"></div>
@@ -541,19 +568,19 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 <div class="page" id="tab-exames">
   <div id="labList"></div>
   <div class="card" style="margin-top:4px;">
-    <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px;">✅ Outros — dentro do normal</div>
+    <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px;">✅ Outros — dentro do normal</div>
     <div class="mgrid2">
-      <div class="card-sm" style="margin-bottom:0;"><div style="font-size:10px;color:var(--text2);">TGO/TGP/GGT</div><div style="font-size:13px;font-weight:700;color:var(--green);">19/20/20 U/L 🟢</div></div>
-      <div class="card-sm" style="margin-bottom:0;"><div style="font-size:10px;color:var(--text2);">TSH / T4 Livre</div><div style="font-size:13px;font-weight:700;color:var(--green);">1,2 / 1,2 🟢</div></div>
-      <div class="card-sm" style="margin-bottom:0;"><div style="font-size:10px;color:var(--text2);">Ferritina / Ferro</div><div style="font-size:13px;font-weight:700;color:var(--green);">186 / 113 🟢</div></div>
-      <div class="card-sm" style="margin-bottom:0;"><div style="font-size:10px;color:var(--text2);">Magnésio / Sódio</div><div style="font-size:13px;font-weight:700;color:var(--green);">2,2 / 143 🟢</div></div>
-      <div class="card-sm" style="margin-bottom:0;"><div style="font-size:10px;color:var(--text2);">PSA Total</div><div style="font-size:13px;font-weight:700;color:var(--green);">0,69 ng/mL 🟢</div></div>
-      <div class="card-sm" style="margin-bottom:0;"><div style="font-size:10px;color:var(--text2);">Creatinina / TFG</div><div style="font-size:13px;font-weight:700;color:var(--green);">1,24 / 71 🟢</div></div>
+      <div class="card-sm" style="margin-bottom:0;"><div style="font-size:14px;color:var(--text2);">TGO/TGP/GGT</div><div style="font-size:18px;font-weight:700;color:var(--green);">19/20/20 U/L 🟢</div></div>
+      <div class="card-sm" style="margin-bottom:0;"><div style="font-size:14px;color:var(--text2);">TSH / T4 Livre</div><div style="font-size:18px;font-weight:700;color:var(--green);">1,2 / 1,2 🟢</div></div>
+      <div class="card-sm" style="margin-bottom:0;"><div style="font-size:14px;color:var(--text2);">Ferritina / Ferro</div><div style="font-size:18px;font-weight:700;color:var(--green);">186 / 113 🟢</div></div>
+      <div class="card-sm" style="margin-bottom:0;"><div style="font-size:14px;color:var(--text2);">Magnésio / Sódio</div><div style="font-size:18px;font-weight:700;color:var(--green);">2,2 / 143 🟢</div></div>
+      <div class="card-sm" style="margin-bottom:0;"><div style="font-size:14px;color:var(--text2);">PSA Total</div><div style="font-size:18px;font-weight:700;color:var(--green);">0,69 ng/mL 🟢</div></div>
+      <div class="card-sm" style="margin-bottom:0;"><div style="font-size:14px;color:var(--text2);">Creatinina / TFG</div><div style="font-size:18px;font-weight:700;color:var(--green);">1,24 / 71 🟢</div></div>
     </div>
   </div>
   <div class="card-amber" style="margin-top:4px;">
-    <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:6px;">🔬 Solicitar no próximo check-up</div>
-    <div style="font-size:11px;color:#fde68a;line-height:1.8;">
+    <div style="font-size:16px;font-weight:700;color:var(--amber);margin-bottom:6px;">🔬 Solicitar no próximo check-up</div>
+    <div style="font-size:15px;color:#fde68a;line-height:1.8;">
       • Insulina em jejum + HOMA-IR<br>
       • Testosterona livre + LH + FSH + Estradiol<br>
       • PCR ultrassensível (inflamação)<br>
@@ -564,21 +591,21 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
     </div>
   </div>
   <div class="card" style="margin-top:4px;">
-    <div style="font-size:12px;font-weight:700;margin-bottom:6px;">📅 Próximos exames</div>
-    <div style="font-size:11px;color:var(--text2);">Agosto 2026 — Glicose, HbA1c, Ácido Úrico, Vitamina D (pós D3)</div>
-    <div style="font-size:11px;color:var(--text2);margin-top:4px;">Novembro 2026 — Exames completos + Testosterona + PCR + ApoB</div>
-    <div style="font-size:11px;color:var(--text2);margin-top:4px;">Dez 2026 — Doppler Carótidas + Ultrassom Tireoide</div>
+    <div style="font-size:16px;font-weight:700;margin-bottom:6px;">📅 Próximos exames</div>
+    <div style="font-size:15px;color:var(--text2);">Agosto 2026 — Glicose, HbA1c, Ácido Úrico, Vitamina D (pós D3)</div>
+    <div style="font-size:15px;color:var(--text2);margin-top:4px;">Novembro 2026 — Exames completos + Testosterona + PCR + ApoB</div>
+    <div style="font-size:15px;color:var(--text2);margin-top:4px;">Dez 2026 — Doppler Carótidas + Ultrassom Tireoide</div>
   </div>
 </div>
 
 <!-- ===== CARDIO ===== -->
 <div class="page" id="tab-cardio">
-  <div class="card-blue" style="margin-bottom:10px;font-size:11px;color:#93c5fd;">Coração estruturalmente normal. Capacidade funcional excelente. 2 achados requerem seguimento cardiológico urgente.</div>
+  <div class="card-blue" style="margin-bottom:10px;font-size:15px;color:#93c5fd;">Coração estruturalmente normal. Capacidade funcional excelente. 2 achados requerem seguimento cardiológico urgente.</div>
   <div id="cardioList"></div>
   <div class="apk-card">
-    <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(192,132,252,.15);color:var(--purple);font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:8px;">🤖 Em breve</div>
-    <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:5px;">APK Android — Conexão Saúde nativo</div>
-    <div style="font-size:11px;color:var(--text2);line-height:1.7;">
+    <div style="display:inline-flex;align-items:center;gap:5px;background:rgba(192,132,252,.15);color:var(--purple);font-size:14px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:8px;">🤖 Em breve</div>
+    <div style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:5px;">APK Android — Conexão Saúde nativo</div>
+    <div style="font-size:15px;color:var(--text2);line-height:1.7;">
       • Lê o <b style="color:var(--text);">Conexão Saúde</b> automaticamente (Health Connect)<br>
       • Sincroniza passos, FC, sono e peso do Watch 7 em tempo real<br>
       • Notificações push nativas no Galaxy S24<br>
@@ -587,70 +614,6 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
   </div>
 </div>
 
-<!-- ===== PROGRESSÃO ===== -->
-<div class="page" id="tab-prog">
-  <!-- Sub nav -->
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;background:var(--bg2);border-radius:var(--radius);padding:5px;border:1px solid var(--border);margin-bottom:10px;">
-    <button onclick="goProgSub('geral',this)" id="progSub-geral" style="border-radius:8px;padding:8px 4px;font-size:10px;background:var(--accent);color:#020817;border:none;cursor:pointer;font-weight:700;">📋 Geral</button>
-    <button onclick="goProgSub('coracao',this)" id="progSub-coracao" style="border-radius:8px;padding:8px 4px;font-size:10px;background:transparent;color:var(--text2);border:none;cursor:pointer;font-weight:700;">❤️ Coração</button>
-    <button onclick="goProgSub('ativ',this)" id="progSub-ativ" style="border-radius:8px;padding:8px 4px;font-size:10px;background:transparent;color:var(--text2);border:none;cursor:pointer;font-weight:700;">🏃 Ativid.</button>
-    <button onclick="goProgSub('comp',this)" id="progSub-comp" style="border-radius:8px;padding:8px 4px;font-size:10px;background:transparent;color:var(--text2);border:none;cursor:pointer;font-weight:700;">⚖️ Corpo</button>
-  </div>
-
-  <!-- VISÃO GERAL -->
-  <div id="progSub-geral-content">
-    <div class="card-blue" style="margin-bottom:10px;font-size:11px;color:#93c5fd;">Último registro: <span id="progLastDate">21/jun/2026</span> · Samsung Health + Watch 7. Adicione registros pelo botão Importar para ver a evolução nos gráficos.</div>
-    <div class="mgrid3" id="progGeralCards"></div>
-    <div class="chart-card">
-      <h3>📉 Peso × Gordura ao longo do tempo</h3>
-      <div class="chart-wrap"><canvas id="cProgGeral" role="img" aria-label="Peso e gordura"></canvas></div>
-    </div>
-  </div>
-
-  <!-- CORAÇÃO -->
-  <div id="progSub-coracao-content" style="display:none;">
-    <div class="mgrid3" id="progCoracaoCards"></div>
-    <div class="card">
-      <div style="font-size:12px;color:var(--text);line-height:1.7;" id="progCoracaoTxt"></div>
-    </div>
-    <div class="chart-card">
-      <h3>❤️ FC média por dia</h3>
-      <div class="chart-wrap"><canvas id="cProgFC" role="img" aria-label="Frequência cardíaca"></canvas></div>
-    </div>
-  </div>
-
-  <!-- ATIVIDADE -->
-  <div id="progSub-ativ-content" style="display:none;">
-    <div class="mgrid3" id="progAtivCards"></div>
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;">
-        <span style="font-weight:600;">Meta de passos</span>
-        <span style="color:var(--text2);" id="progPassosLabel">9.331 / 10.000</span>
-      </div>
-      <div style="height:10px;background:var(--bg3);border-radius:99px;overflow:hidden;"><div id="progPassosFill" style="height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:99px;width:0%;transition:width .7s;"></div></div>
-    </div>
-    <div class="chart-card">
-      <h3>👣 Passos por dia</h3>
-      <div class="chart-wrap"><canvas id="cProgPassos" role="img" aria-label="Passos por dia"></canvas></div>
-    </div>
-    <div class="card">
-      <div style="font-size:12px;font-weight:700;margin-bottom:8px;">🏃 Última corrida registrada</div>
-      <div id="progCorrida" style="font-size:12px;color:var(--text2);line-height:1.8;"></div>
-    </div>
-  </div>
-
-  <!-- COMPOSIÇÃO -->
-  <div id="progSub-comp-content" style="display:none;">
-    <div class="mgrid3" id="progCompCards"></div>
-    <div class="chart-card">
-      <h3>💪 Músculo × Gordura</h3>
-      <div class="chart-wrap"><canvas id="cProgComp" role="img" aria-label="Músculo e gordura"></canvas></div>
-    </div>
-    <div class="card-amber" style="font-size:11px;color:#fde68a;line-height:1.6;">
-      <b>Nota sobre as duas escalas:</b> a balança Samsung mostra 28,5% gordura / 36,4kg músculo (impedância) enquanto seus exames de baseline usaram 29,6% / 59,2kg magra. São métodos diferentes — o importante é acompanhar a <b>tendência</b> de cada um ao longo do tempo, não comparar valores absolutos entre métodos.
-    </div>
-  </div>
-</div>
 
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav">
@@ -677,11 +640,11 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
   <div class="modal" onclick="event.stopPropagation()">
     <div class="modal-handle"></div>
     <h2>⚡ Importação Rápida</h2>
-    <div style="font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:12px;">
+    <div style="font-size:16px;color:var(--text2);line-height:1.7;margin-bottom:12px;">
       Cole aqui os valores do dia. Tire o print do Samsung Health, mande pro Claude no chat, e cole o texto que ele te devolver. O app distribui tudo automaticamente.
     </div>
 
-    <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:11px;margin-bottom:12px;font-size:11px;color:var(--text2);line-height:1.7;">
+    <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:11px;margin-bottom:12px;font-size:15px;color:var(--text2);line-height:1.7;">
       <strong style="color:var(--amber);">📋 Formato aceito</strong> (uma linha por dado):<br>
       <span style="font-family:monospace;color:var(--accent);">peso: 94.7</span><br>
       <span style="font-family:monospace;color:var(--accent);">gordura: 29.6</span><br>
@@ -696,7 +659,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 
     <div class="form-group">
       <label class="form-label">Cole os dados aqui</label>
-      <textarea class="form-input" id="quickPaste" rows="7" placeholder="peso: 94.7&#10;gordura: 29.6&#10;glicose: 116&#10;passos: 8234&#10;fc: 62&#10;sono: 6.8" style="resize:vertical;font-family:monospace;font-size:13px;line-height:1.6;"></textarea>
+      <textarea class="form-input" id="quickPaste" rows="7" placeholder="peso: 94.7&#10;gordura: 29.6&#10;glicose: 116&#10;passos: 8234&#10;fc: 62&#10;sono: 6.8" style="resize:vertical;font-family:monospace;font-size:18px;line-height:1.6;"></textarea>
     </div>
 
     <div class="form-group">
@@ -707,7 +670,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
     <button class="btn-primary" onclick="processQuickPaste()">⚡ Importar e distribuir</button>
 
     <div style="border-top:1px solid var(--border);margin:14px 0 10px;padding-top:12px;">
-      <div style="font-size:11px;color:var(--text3);margin-bottom:8px;">Importar arquivo</div>
+      <div style="font-size:15px;color:var(--text3);margin-bottom:8px;">Importar arquivo</div>
       <label class="btn-sec" style="display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
         Importar CSV do Health Sync (Drive)
@@ -716,13 +679,13 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
     </div>
 
     <div style="border-top:1px solid var(--border);margin:10px 0;padding-top:12px;">
-      <div style="font-size:11px;color:var(--text3);margin-bottom:8px;">Sincronizar com GitHub</div>
+      <div style="font-size:15px;color:var(--text3);margin-bottom:8px;">Sincronizar com GitHub</div>
       <div class="form-group">
         <label class="form-label">Raw URL do JSON (GitHub)</label>
-        <input type="text" class="form-input" id="ghUrl" placeholder="https://raw.githubusercontent.com/IAsoldier/saude-pro/main/saude.json" style="font-size:12px;">
+        <input type="text" class="form-input" id="ghUrl" placeholder="https://raw.githubusercontent.com/IAsoldier/saude-pro/main/saude.json" style="font-size:16px;">
       </div>
       <button class="btn-sec" onclick="loadFromGithub()">⬇ Carregar histórico do GitHub</button>
-      <div id="ghStatus" style="font-size:11px;margin-top:6px;"></div>
+      <div id="ghStatus" style="font-size:15px;margin-top:6px;"></div>
     </div>
 
     <button class="btn-sec" onclick="loadDemo()" style="color:var(--text2);border-color:var(--border);">▶ Carregar dados demo</button>
@@ -735,10 +698,10 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
   <div class="modal" onclick="event.stopPropagation()">
     <div class="modal-handle"></div>
     <h2>✨ Exportar para o Claude</h2>
-    <div style="font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:12px;">
+    <div style="font-size:16px;color:var(--text2);line-height:1.7;margin-bottom:12px;">
       Copie o resumo abaixo e cole no chat do Claude para receber uma análise completa da sua saúde, evolução e próximos passos.
     </div>
-    <textarea class="form-input" id="exportText" rows="12" readonly style="font-family:monospace;font-size:11px;line-height:1.5;resize:vertical;"></textarea>
+    <textarea class="form-input" id="exportText" rows="12" readonly style="font-family:monospace;font-size:15px;line-height:1.5;resize:vertical;"></textarea>
     <button class="btn-primary" onclick="copyExport()" style="margin-top:10px;">📋 Copiar tudo</button>
     <button class="btn-sec" onclick="closeModal('modalExport')" style="color:var(--text2);border-color:var(--border);">Fechar</button>
   </div>
@@ -989,7 +952,7 @@ function renderNextAlarms(){
   const now=new Date(),cur=now.getHours()*60+now.getMinutes();
   const next=[...alarms].filter(a=>a.on).sort((a,b)=>a.hora.localeCompare(b.hora)).filter(a=>{const[h,m]=a.hora.split(':').map(Number);return h*60+m>=cur;}).slice(0,3);
   const el=document.getElementById('nextAlarms'); if(!el) return;
-  el.innerHTML=next.map(a=>`<div class="alarm-row"><div class="alarm-ic ${a.color}">${a.ic}</div><div class="alarm-info"><div class="alarm-name">${a.nome}</div><div class="alarm-time">⏰ ${a.hora}</div></div><span class="pill pill-blue">em breve</span></div>`).join('')||'<div style="color:var(--text2);font-size:12px;padding:8px 0;">Sem alarmes pendentes hoje.</div>';
+  el.innerHTML=next.map(a=>`<div class="alarm-row"><div class="alarm-ic ${a.color}">${a.ic}</div><div class="alarm-info"><div class="alarm-name">${a.nome}</div><div class="alarm-time">⏰ ${a.hora}</div></div><span class="pill pill-blue">em breve</span></div>`).join('')||'<div style="color:var(--text2);font-size:16px;padding:8px 0;">Sem alarmes pendentes hoje.</div>';
   const al=document.getElementById('alarmListModal'); if(!al) return;
   al.innerHTML=[...alarms].sort((a,b)=>a.hora.localeCompare(b.hora)).map(a=>`<div class="alarm-row"><div class="alarm-ic ${a.color}">${a.ic}</div><div class="alarm-info"><div class="alarm-name">${a.nome}</div><div class="alarm-time">⏰ ${a.hora}</div></div><label class="toggle"><input type="checkbox" ${a.on?'checked':''} onchange="toggleAlarm(${a.id},this.checked)"><span class="tslider"></span></label></div>`).join('');
 }
@@ -1020,7 +983,7 @@ function renderLabs(){
     const arrow=prev!==undefined?(last>prev?'▲':last<prev?'▼':'→'):' ';
     const arrowC=l.classe==='good'?'color:var(--text3)':(last>prev?'color:var(--red)':'color:var(--green)');
     return `<div class="lab-card ${l.classe}">
-      <div style="font-size:22px;">${l.ic}</div>
+      <div style="font-size:30px;">${l.ic}</div>
       <div style="flex:1;">
         <div style="display:flex;align-items:center;justify-content:space-between;">
           <span class="lab-name">${l.nome}</span>
@@ -1028,8 +991,8 @@ function renderLabs(){
         </div>
         <div style="display:flex;align-items:baseline;gap:6px;margin:3px 0;">
           <span class="lab-val" style="color:${l.classe==='bad'?'var(--red)':l.classe==='warn'?'var(--amber)':'var(--green)'}">${l.val}</span>
-          <span style="font-size:11px;color:var(--text3);">${l.unit}</span>
-          <span style="font-size:11px;font-weight:700;${arrowC};margin-left:auto;">${arrow}</span>
+          <span style="font-size:15px;color:var(--text3);">${l.unit}</span>
+          <span style="font-size:15px;font-weight:700;${arrowC};margin-left:auto;">${arrow}</span>
         </div>
         <div class="lab-ref">Ref: ${l.ref}</div>
         <div class="trend-dots">
@@ -1046,7 +1009,7 @@ function renderLabs(){
 function renderCardio(){
   const el=document.getElementById('cardioList'); if(!el) return;
   el.innerHTML=CARDIAC_ITEMS.map(c=>`<div class="cardiac-card ${c.ok===true?'cardiac-ok':c.ok===false?'cardiac-warn':'cardiac-info'}">
-    <div class="cardiac-title">${c.t}<span style="font-size:11px;${c.ok===true?'color:var(--green)':c.ok===false?'color:var(--amber)':'color:var(--accent)'}">${c.ok===true?'✅ OK':c.ok===false?'⚠️ Atenção':'ℹ️ Achado'}</span></div>
+    <div class="cardiac-title">${c.t}<span style="font-size:15px;${c.ok===true?'color:var(--green)':c.ok===false?'color:var(--amber)':'color:var(--accent)'}">${c.ok===true?'✅ OK':c.ok===false?'⚠️ Atenção':'ℹ️ Achado'}</span></div>
     <div class="cardiac-desc">${c.d}</div>
   </div>`).join('');
 }
@@ -1093,17 +1056,17 @@ function renderSupls(){
 // =================== EXERCÍCIOS UI ===================
 function renderBemOpts(){
   const el=document.getElementById('bemOpts'); if(!el) return;
-  el.innerHTML=BEM_OPCOES.map(b=>`<button onclick="selBem('${b}')" id="bem-${b.slice(0,4)}" style="padding:5px 10px;font-size:11px;border-radius:7px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;">${b}</button>`).join('');
+  el.innerHTML=BEM_OPCOES.map(b=>`<button onclick="selBem('${b}')" id="bem-${b.slice(0,4)}" style="padding:5px 10px;font-size:15px;border-radius:7px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;">${b}</button>`).join('');
 }
 function selBem(b){bemSel=bemSel===b?'':b;document.querySelectorAll('#bemOpts button').forEach(el=>{el.style.background=el.textContent===b&&bemSel?'var(--accent)':'var(--bg3)';el.style.color=el.textContent===b&&bemSel?'#020817':'var(--text2)';});}
 function renderTipoOpts(){
   const el=document.getElementById('tipoOpts'); if(!el) return;
-  el.innerHTML=TIPO_TREINO.map(t=>`<button onclick="selTipo('${t}')" id="tipo-${t.slice(0,5)}" style="padding:5px 10px;font-size:11px;border-radius:7px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;">${t}</button>`).join('');
+  el.innerHTML=TIPO_TREINO.map(t=>`<button onclick="selTipo('${t}')" id="tipo-${t.slice(0,5)}" style="padding:5px 10px;font-size:15px;border-radius:7px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;">${t}</button>`).join('');
 }
 function selTipo(t){tipoSel=tipoSel===t?'':t;document.querySelectorAll('#tipoOpts button').forEach(el=>{el.style.background=el.textContent===t&&tipoSel?'var(--purple)':'var(--bg3)';el.style.color=el.textContent===t&&tipoSel?'#fff':'var(--text2)';});}
 function renderFadigaOpts(){
   const el=document.getElementById('fadigaOpts'); if(!el) return;
-  el.innerHTML=FADIGA.map(f=>`<button onclick="selFadiga('${f}')" style="flex:1;padding:6px;font-size:10px;border-radius:7px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;">${f}</button>`).join('');
+  el.innerHTML=FADIGA.map(f=>`<button onclick="selFadiga('${f}')" style="flex:1;padding:6px;font-size:14px;border-radius:7px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;">${f}</button>`).join('');
 }
 function selFadiga(f){fadigaSel=fadigaSel===f?'':f;document.querySelectorAll('#fadigaOpts button').forEach(el=>{el.style.background=el.textContent===f&&fadigaSel?'var(--bg4)':'var(--bg3)';el.style.color=el.textContent===f&&fadigaSel?'var(--text)':'var(--text2)';});}
 
@@ -1112,7 +1075,7 @@ function renderDiaSelector(){
   const dn=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],today=dn[new Date().getDay()];
   el.innerHTML=PLANO_SEMANA.map((p,i)=>{
     const isT=p.dia===today;
-    return `<button onclick="selDia(${i})" id="dia-btn-${i}" style="flex-shrink:0;padding:6px 12px;font-size:10px;border-radius:8px;border:1px solid ${i===diaIdx?'var(--accent)':'var(--border)'};background:${i===diaIdx?'rgba(56,189,248,.1)':'var(--bg2)'};color:${i===diaIdx?'var(--accent)':'var(--text2)'};cursor:pointer;${isT?'box-shadow:0 0 0 1px var(--accent)33;':''}">${p.dia}${isT?' •':''}</button>`;
+    return `<button onclick="selDia(${i})" id="dia-btn-${i}" style="flex-shrink:0;padding:6px 12px;font-size:14px;border-radius:8px;border:1px solid ${i===diaIdx?'var(--accent)':'var(--border)'};background:${i===diaIdx?'rgba(56,189,248,.1)':'var(--bg2)'};color:${i===diaIdx?'var(--accent)':'var(--text2)'};cursor:pointer;${isT?'box-shadow:0 0 0 1px var(--accent)33;':''}">${p.dia}${isT?' •':''}</button>`;
   }).join('');
 }
 function selDia(i){diaIdx=i;renderDiaSelector();renderDiaDetalhe();}
@@ -1123,7 +1086,7 @@ function renderDiaDetalhe(){
   const bgMap={musculacao:'rgba(192,132,252,.08)',zona2:'rgba(56,189,248,.06)',hiit:'rgba(248,113,113,.08)',natacao:'rgba(45,212,191,.06)',descanso:'rgba(71,85,105,.08)'};
   el.innerHTML=`<div style="background:${bgMap[p.tipo]||bgMap.descanso};border:1px solid var(--border);border-radius:var(--radius);padding:14px;">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
-      <div><div style="font-size:14px;font-weight:800;">${p.label}</div><div style="font-size:11px;color:var(--text2);margin-top:2px;">${p.foco}</div></div>
+      <div><div style="font-size:20px;font-weight:800;">${p.label}</div><div style="font-size:15px;color:var(--text2);margin-top:2px;">${p.foco}</div></div>
       ${p.dia===today?'<span class="pill pill-blue">HOJE</span>':''}
     </div>
     ${p.exercicios.map(ex=>`<div class="ex-card"><div class="ex-name">${ex.e}<span class="ex-sets">${ex.s}</span></div><div class="ex-desc">${ex.d}</div></div>`).join('')}
@@ -1132,7 +1095,7 @@ function renderDiaDetalhe(){
   const phc=document.getElementById('planoHojeCard');
   if(phc){
     const ph=PLANO_SEMANA.find(pl=>pl.dia===today)||{label:'Nenhum plano',foco:'Dia não definido'};
-    phc.innerHTML=`<div style="font-size:11px;font-weight:800;color:#93c5fd;margin-bottom:3px;">📅 Hoje: ${today}</div><div style="font-size:13px;font-weight:700;color:var(--text);">${ph.label} — ${ph.foco}</div>`;
+    phc.innerHTML=`<div style="font-size:15px;font-weight:800;color:#93c5fd;margin-bottom:3px;">📅 Hoje: ${today}</div><div style="font-size:18px;font-weight:700;color:var(--text);">${ph.label} — ${ph.foco}</div>`;
   }
 }
 
@@ -1148,15 +1111,15 @@ function goExSub(id,el){
 // =================== SAVE DIÁRIO ===================
 function calcImc(){const p=parseFloat(document.getElementById('iPeso').value);if(p) document.getElementById('iImc').value=(p/(BASELINE.altura*BASELINE.altura)).toFixed(1);}
 function saveDiario(){
-  const peso=document.getElementById('iPeso').value,gord=document.getElementById('iGord').value,magra=document.getElementById('iMagra').value,nota=document.getElementById('iNota').value;
-  if(!peso&&!bemSel){showToast('Informe pelo menos o peso');return;}
+  const peso=document.getElementById('iPeso').value,gord=document.getElementById('iGord').value,magra=document.getElementById('iMagra').value,magraPct=document.getElementById('iMagraPct').value,age=document.getElementById('iAge').value,nota=document.getElementById('iNota').value;
+  if(!peso&&!gord&&!age&&!bemSel){showToast('Informe pelo menos um dado');return;}
   const today=new Date().toISOString().slice(0,10);
   const imc=peso?(parseFloat(peso)/(BASELINE.altura*BASELINE.altura)).toFixed(1):'';
-  const entry={date:today,peso:peso?+peso:null,gordura:gord?+gord:null,magra:magra?+magra:null,imc:imc?+imc:null,bem:bemSel,nota};
+  const entry={date:today,peso:peso?+peso:null,gordura:gord?+gord:null,magra:magra?+magra:null,magraPct:magraPct?+magraPct:null,age:age?+age:null,imc:imc?+imc:null,bem:bemSel,nota};
   hist=hist.filter(h=>h.date!==today).concat(entry).sort((a,b)=>b.date.localeCompare(a.date));
   DB.set('hist_v4',hist);
   updateHeroFromHist();updateProgress();renderHistList();updateCharts();
-  document.getElementById('iPeso').value='';document.getElementById('iGord').value='';document.getElementById('iMagra').value='';document.getElementById('iImc').value='';document.getElementById('iNota').value='';
+  ['iPeso','iGord','iMagra','iMagraPct','iAge','iImc','iNota'].forEach(id=>document.getElementById(id).value='');
   bemSel='';renderBemOpts();
   document.getElementById('todayCheck').textContent='✓ Salvo!';setTimeout(()=>document.getElementById('todayCheck').textContent='',2000);
   showToast('✓ Registro salvo!');
@@ -1183,30 +1146,33 @@ function renderHistList(){
   if(!items.some(h=>h.date==='2026-06-20')) items.push({date:'2026-06-20',peso:94.7,gordura:29.6,magra:59.2,nota:'Baseline Samsung Health'});
   items.sort((a,b)=>b.date.localeCompare(a.date));
   el.innerHTML=items.length?items.map(h=>`<div style="display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);">
-    <span style="font-size:10px;color:var(--text3);width:50px;flex-shrink:0;font-family:monospace;">${h.date.slice(5)}</span>
+    <span style="font-size:14px;color:var(--text3);width:50px;flex-shrink:0;font-family:monospace;">${h.date.slice(5)}</span>
     <div style="flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
-      ${h.peso?`<span style="font-size:12px;font-weight:700;color:var(--accent);">${h.peso}kg</span>`:''}
-      ${h.gordura?`<span style="font-size:11px;color:var(--amber);">${h.gordura}%</span>`:''}
-      ${h.magra?`<span style="font-size:11px;color:var(--green);">${h.magra}kg magra</span>`:''}
-      ${h.bem?`<span style="font-size:10px;color:var(--purple);">${h.bem}</span>`:''}
-      ${h.nota?`<span style="font-size:10px;color:var(--text3);font-style:italic;overflow:hidden;text-overflow:ellipsis;max-width:140px;">"${h.nota}"</span>`:''}
+      ${h.peso?`<span style="font-size:16px;font-weight:700;color:var(--accent);">${h.peso}kg</span>`:''}
+      ${h.imc?`<span style="font-size:14px;color:var(--text2);">IMC ${h.imc}</span>`:''}
+      ${h.gordura?`<span style="font-size:15px;color:var(--amber);">${h.gordura}% gord</span>`:''}
+      ${h.magraPct?`<span style="font-size:15px;color:var(--green);">${h.magraPct}% magra</span>`:''}
+      ${h.magra?`<span style="font-size:15px;color:var(--green);">${h.magra}kg magra</span>`:''}
+      ${h.age?`<span style="font-size:15px;color:var(--purple);">AGE ${h.age}</span>`:''}
+      ${h.bem?`<span style="font-size:14px;color:var(--purple);">${h.bem}</span>`:''}
+      ${h.nota?`<span style="font-size:14px;color:var(--text3);font-style:italic;overflow:hidden;text-overflow:ellipsis;max-width:140px;">"${h.nota}"</span>`:''}
     </div>
-  </div>`).join(''):'<div style="color:var(--text2);font-size:12px;padding:10px 0;">Nenhum registro ainda.</div>';
+  </div>`).join(''):'<div style="color:var(--text2);font-size:16px;padding:10px 0;">Nenhum registro ainda.</div>';
 }
 
 function renderWOHist(){
   const el=document.getElementById('woHistList'); if(!el) return;
   el.innerHTML=workouts.length?workouts.slice(0,25).map(w=>`<div style="display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);">
-    <span style="font-size:10px;color:var(--text3);width:50px;flex-shrink:0;font-family:monospace;">${w.date.slice(5)}</span>
+    <span style="font-size:14px;color:var(--text3);width:50px;flex-shrink:0;font-family:monospace;">${w.date.slice(5)}</span>
     <div style="flex:1;display:flex;flex-wrap:wrap;gap:5px;">
-      ${w.tipo?`<span style="font-size:11px;font-weight:600;color:var(--purple);">${w.tipo}</span>`:''}
-      ${w.dur?`<span style="font-size:10px;color:var(--accent);">${w.dur}min</span>`:''}
-      ${w.fc?`<span style="font-size:10px;color:var(--red);">FC ${w.fc}</span>`:''}
-      ${w.carga?`<span style="font-size:10px;color:var(--amber);">${w.carga}</span>`:''}
-      ${w.fadiga?`<span style="font-size:10px;color:var(--text3);">${w.fadiga}</span>`:''}
-      ${w.nota?`<span style="font-size:10px;color:var(--text3);font-style:italic;">"${w.nota}"</span>`:''}
+      ${w.tipo?`<span style="font-size:15px;font-weight:600;color:var(--purple);">${w.tipo}</span>`:''}
+      ${w.dur?`<span style="font-size:14px;color:var(--accent);">${w.dur}min</span>`:''}
+      ${w.fc?`<span style="font-size:14px;color:var(--red);">FC ${w.fc}</span>`:''}
+      ${w.carga?`<span style="font-size:14px;color:var(--amber);">${w.carga}</span>`:''}
+      ${w.fadiga?`<span style="font-size:14px;color:var(--text3);">${w.fadiga}</span>`:''}
+      ${w.nota?`<span style="font-size:14px;color:var(--text3);font-style:italic;">"${w.nota}"</span>`:''}
     </div>
-  </div>`).join(''):'<div style="color:var(--text2);font-size:12px;padding:10px 0;">Nenhum treino registrado ainda.</div>';
+  </div>`).join(''):'<div style="color:var(--text2);font-size:16px;padding:10px 0;">Nenhum treino registrado ainda.</div>';
   const stats=document.getElementById('woStats'); if(stats){
     const total=workouts.filter(w=>!w.tipo?.includes('Descanso')).length;
     const musc=workouts.filter(w=>w.tipo?.includes('Musculação')).length;
@@ -1266,10 +1232,26 @@ function updateCharts(){
   ]},options:{...baseOpts,plugins:{legend:{display:true,labels:{color:'#64748b',font:{size:10},boxWidth:10}}}}});
 
   if(charts.gord){charts.gord.destroy();}
+  const withMP=all.filter(h=>h.magraPct);
   charts.gord=new Chart(document.getElementById('cGord'),{type:'line',data:{labels:withG.length?withG.map(h=>h.date.slice(5)):['Jun/26'],datasets:[
     {label:'% Gordura',data:withG.length?withG.map(h=>h.gordura):[29.6],borderColor:'#f87171',backgroundColor:'#f8717111',fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#f87171'},
-    {label:'Meta 6m 18%',data:Array(Math.max(withG.length,1)).fill(18),borderColor:'#4ade80',borderDash:[4,3],borderWidth:1.5,pointRadius:0,fill:false},
+    {label:'% Magra',data:withG.length?withG.map(h=>h.magraPct||null):[null],borderColor:'#4ade80',fill:false,tension:.4,pointRadius:3,pointBackgroundColor:'#4ade80',spanGaps:true},
+    {label:'Meta gord 18%',data:Array(Math.max(withG.length,1)).fill(18),borderColor:'#fbbf24',borderDash:[4,3],borderWidth:1.5,pointRadius:0,fill:false},
   ]},options:{...baseOpts,plugins:{legend:{display:true,labels:{color:'#64748b',font:{size:10},boxWidth:10}}}}});
+
+  // AGE chart
+  if(charts.ageD){charts.ageD.destroy();}
+  const withAge=all.filter(h=>h.age);
+  const ageEl=document.getElementById('cAgeDiario');
+  if(ageEl){
+    charts.ageD=new Chart(ageEl,{type:'line',data:{labels:withAge.length?withAge.map(h=>h.date.slice(5)):['Jun/26'],datasets:[
+      {label:'AGE Score',data:withAge.length?withAge.map(h=>h.age):[415],borderColor:'#fbbf24',backgroundColor:'#fbbf2411',fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#fbbf24'},
+      {label:'Bom <408',data:Array(Math.max(withAge.length,1)).fill(408),borderColor:'#4ade80',borderDash:[4,3],borderWidth:1.5,pointRadius:0,fill:false},
+      {label:'Elevado >424',data:Array(Math.max(withAge.length,1)).fill(424),borderColor:'#f87171',borderDash:[4,3],borderWidth:1.5,pointRadius:0,fill:false},
+    ]},options:{...baseOpts,plugins:{legend:{display:true,labels:{color:'#64748b',font:{size:10},boxWidth:10}}}}});
+    const ad=document.getElementById('ageDelta');
+    if(ad&&withAge.length>1){const d=withAge[withAge.length-1].age-withAge[0].age;ad.textContent=(d>0?'↑ +':'↓ ')+Math.abs(d);ad.style.color=d>0?'var(--red)':'var(--green)';}
+  }
 
   const delta=document.getElementById('pesoDelta');
   if(delta&&withP.length>0){const d=(withP[withP.length-1].peso-94.7).toFixed(1);delta.textContent=(d>0?'↑ +':'↓ ')+Math.abs(d)+'kg';delta.style.color=d>0?'var(--red)':'var(--green)';}
@@ -1537,7 +1519,6 @@ async function loadFromGithub(){
     if(json.workouts){workouts=json.workouts;DB.set('wo_v4',workouts);}
 
     updateHeroFromHist();updateProgress();renderHistList();updateCharts();if(shData)showSHPanel();
-    if(document.getElementById('tab-prog').classList.contains('active')) renderProg();
     st.innerHTML=`<span style="color:var(--green);">✓ ${count} registros carregados!</span>`;
     setTimeout(()=>{closeModal('modalImport');showToast('✅ Dados do GitHub carregados!');},800);
   }catch(e){
@@ -1638,114 +1619,6 @@ function copyExport(){
   }
 }
 
-// =================== PROGRESSÃO ===================
-function goProgSub(id,el){
-  progSub=id;
-  ['geral','coracao','ativ','comp'].forEach(s=>{
-    const c=document.getElementById(`progSub-${s}-content`);
-    if(c) c.style.display=s===id?'block':'none';
-    const b=document.getElementById(`progSub-${s}`);
-    if(b){b.style.background=s===id?'var(--accent)':'transparent';b.style.color=s===id?'#020817':'var(--text2)';}
-  });
-  setTimeout(()=>renderProg(),60);
-}
-
-function progTrend(key,sub){
-  const vals=progReg.map(r=>sub?r[sub]?.[key]:r[key]).filter(v=>typeof v==='number');
-  if(vals.length<2) return '';
-  const d=(vals[vals.length-1]-vals[0]).toFixed(1);
-  const up=d>0;
-  return `<span style="color:${up?'var(--red)':'var(--green)'};font-size:9px;">${up?'▲ +':'▼ '}${Math.abs(d)}</span>`;
-}
-
-function mcard(label,val,unit,color,sub){
-  return `<div class="mc ${color}"><div class="mc-label">${label}</div><div class="mc-val">${val}${unit?`<span class="mc-unit">${unit}</span>`:''}</div>${sub?`<div class="mc-sub">${sub}</div>`:''}</div>`;
-}
-
-function renderProg(){
-  const reg=[...progReg].sort((a,b)=>a.data.localeCompare(b.data));
-  const last=reg[reg.length-1]||{};
-  const fmt=d=>{const p=d.split('-');return `${p[2]}/${p[1]}`;};
-  document.getElementById('progLastDate').textContent=last.data?last.data.split('-').reverse().join('/'):'—';
-
-  // GERAL
-  const g=document.getElementById('progGeralCards');
-  if(g) g.innerHTML=
-    mcard('Peso',last.peso||'—','kg','blue','Meta 85kg '+progTrend('peso'))+
-    mcard('Gordura',last.gorduraPct||'—','%','red','Meta 18% '+progTrend('gorduraPct'))+
-    mcard('Músculo',last.massaMuscular||'—','kg','green','+ '+progTrend('massaMuscular'))+
-    mcard('Passos',(last.passos||0).toLocaleString('pt-BR'),'','teal','/10.000')+
-    mcard('FC média',last.fcMedia||'—','bpm','pink',last.ecgRitmo||'')+
-    mcard('IMC',last.imc||'—','','amber',last.imc>=30?'Obesidade I':'Sobrepeso');
-
-  // CORAÇÃO
-  const c=document.getElementById('progCoracaoCards');
-  if(c) c.innerHTML=
-    mcard('FC média dia',last.fcMedia||'—','bpm','pink','')+
-    mcard('Ritmo ECG',last.ecgRitmo||'—','','green','Watch 7')+
-    mcard('FC corrida',last.corrida?.fcMedia||'—','bpm','red','esforço');
-  const ct=document.getElementById('progCoracaoTxt');
-  if(ct) ct.innerHTML=`Último ECG registrou <b style="color:var(--green);">ritmo sinusal</b> (normal) com média de <b>${last.fcMedia} bpm</b>. Na corrida mais recente a FC média subiu para <b>${last.corrida?.fcMedia} bpm</b> — esperado em esforço aeróbico moderado.<br><br><span style="color:var(--amber);">⚠️ Lembrete:</span> o Holter de dez/25 detectou taquicardia atrial paroxística. Vale levar esses ECGs do Watch ao cardiologista.`;
-
-  // ATIVIDADE
-  const a=document.getElementById('progAtivCards');
-  if(a) a.innerHTML=
-    mcard('Passos',(last.passos||0).toLocaleString('pt-BR'),'','teal','Meta 10k')+
-    mcard('Distância',last.distanciaKm||'—','km','blue','')+
-    mcard('Calorias',last.calorias||'—','kcal','amber','ativas')+
-    mcard('Andares',last.andares||'—','','green','subidos')+
-    mcard('BMR',(last.bmr||0).toLocaleString('pt-BR'),'kcal','purple','basal')+
-    mcard('Água corp.',last.agua||'—','kg','blue','');
-  const pp=Math.min(100,Math.round((last.passos||0)/10000*100));
-  const pf=document.getElementById('progPassosFill');if(pf)pf.style.width=pp+'%';
-  const pl=document.getElementById('progPassosLabel');if(pl)pl.textContent=`${(last.passos||0).toLocaleString('pt-BR')} / 10.000`;
-  const cor=document.getElementById('progCorrida');
-  if(cor&&last.corrida) cor.innerHTML=`Distância: <b style="color:var(--text);">${last.corrida.distanciaKm} km</b> · Duração: <b style="color:var(--text);">${Math.floor(last.corrida.duracaoMin)}min</b> · Velocidade: <b style="color:var(--text);">${last.corrida.velKmh} km/h</b><br>FC média: <b style="color:var(--text);">${last.corrida.fcMedia} bpm</b> · Calorias: <b style="color:var(--text);">${last.corrida.calorias} kcal</b> · Ganho elevação: <b style="color:var(--text);">${last.corrida.ganhoElevM}m</b>`;
-
-  // COMPOSIÇÃO
-  const cp=document.getElementById('progCompCards');
-  if(cp) cp.innerHTML=
-    mcard('Peso',last.peso||'—','kg','blue',progTrend('peso'))+
-    mcard('Gordura',last.gorduraPct||'—','%','red',progTrend('gorduraPct'))+
-    mcard('Músculo',last.massaMuscular||'—','kg','green',progTrend('massaMuscular'))+
-    mcard('Água',last.agua||'—','kg','teal','corporal')+
-    mcard('Massa óssea',last.massaOssea||'—','kg','purple','')+
-    mcard('IMC',last.imc||'—','','amber',last.imc>=30?'Obesidade':'');
-
-  renderProgCharts();
-}
-
-function renderProgCharts(){
-  const reg=[...progReg].sort((a,b)=>a.data.localeCompare(b.data));
-  const labels=reg.map(r=>r.data.slice(5).replace('-','/'));
-  const baseOpts={responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#64748b',font:{size:10},boxWidth:10}}},scales:{x:{ticks:{color:'#475569',font:{size:9}},grid:{color:'rgba(255,255,255,0.04)'}},y:{ticks:{color:'#475569',font:{size:9}},grid:{color:'rgba(255,255,255,0.04)'}}}};
-
-  ['pGeral','pFC','pPassos','pComp'].forEach(k=>{if(charts[k]){charts[k].destroy();}});
-
-  if(progSub==='geral'){
-    const el=document.getElementById('cProgGeral');
-    if(el) charts.pGeral=new Chart(el,{type:'line',data:{labels:labels.length?labels:['21/06'],datasets:[
-      {label:'Peso (kg)',data:reg.map(r=>r.peso),borderColor:'#38bdf8',backgroundColor:'#38bdf811',fill:true,tension:.4,pointRadius:4,pointBackgroundColor:'#38bdf8',yAxisID:'y'},
-      {label:'Gordura (%)',data:reg.map(r=>r.gorduraPct),borderColor:'#fbbf24',fill:false,tension:.4,pointRadius:4,pointBackgroundColor:'#fbbf24',yAxisID:'y1'},
-    ]},options:{...baseOpts,scales:{...baseOpts.scales,y:{...baseOpts.scales.y,position:'left'},y1:{position:'right',ticks:{color:'#475569',font:{size:9}},grid:{drawOnChartArea:false}}}}});
-  }
-  if(progSub==='coracao'){
-    const el=document.getElementById('cProgFC');
-    if(el) charts.pFC=new Chart(el,{type:'line',data:{labels:labels.length?labels:['21/06'],datasets:[{label:'FC média (bpm)',data:reg.map(r=>r.fcMedia),borderColor:'#f472b6',backgroundColor:'#f472b611',fill:true,tension:.4,pointRadius:4,pointBackgroundColor:'#f472b6'}]},options:baseOpts});
-  }
-  if(progSub==='ativ'){
-    const el=document.getElementById('cProgPassos');
-    if(el) charts.pPassos=new Chart(el,{type:'bar',data:{labels:labels.length?labels:['21/06'],datasets:[{label:'Passos',data:reg.map(r=>r.passos),backgroundColor:'#2dd4bf88',borderColor:'#2dd4bf',borderWidth:1.5,borderRadius:4},{label:'Meta 10k',data:reg.map(()=>10000),type:'line',borderColor:'#fbbf2455',borderDash:[4,3],pointRadius:0,fill:false}]},options:baseOpts});
-  }
-  if(progSub==='comp'){
-    const el=document.getElementById('cProgComp');
-    if(el) charts.pComp=new Chart(el,{type:'line',data:{labels:labels.length?labels:['21/06'],datasets:[
-      {label:'Músculo (kg)',data:reg.map(r=>r.massaMuscular),borderColor:'#4ade80',fill:false,tension:.4,pointRadius:4,pointBackgroundColor:'#4ade80'},
-      {label:'Gordura (%)',data:reg.map(r=>r.gorduraPct),borderColor:'#fbbf24',fill:false,tension:.4,pointRadius:4,pointBackgroundColor:'#fbbf24'},
-    ]},options:baseOpts});
-  }
-}
-
 // =================== NAV ===================
 function goTab(id,el){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -1757,7 +1630,6 @@ function goTab(id,el){
   const map={corpo:'corpo',diario:'diario',exerc:'exerc',plano:'plano',nutri:'nutri',suplem:'suplem',exames:'exames',cardio:'cardio'};
   // init charts for diario
   if(id==='diario') setTimeout(updateCharts,120);
-  if(id==='prog') setTimeout(()=>renderProg(),120);
 }
 
 function goPage(id,el){
@@ -1783,6 +1655,49 @@ let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBanner').style.display='flex';});
 function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(r=>{if(r.outcome==='accepted')showToast('✓ Instalando…');deferredPrompt=null;document.getElementById('installBanner').style.display='none';});}else showToast('Use "Adicionar à tela inicial" no menu do navegador');}
 function checkInstall(){if(window.matchMedia('(display-mode: standalone)').matches){document.getElementById('installBanner').style.display='none';if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();}}
+
+// FIX SCROLL PWA — scroll suave por toque no Android/iOS
+(function(){
+  const el=document.getElementById('scrollArea');
+  if(!el) return;
+
+  let startY=0, startScroll=0, lastY=0, lastTime=0;
+  let velocity=0, rafId=null, isDragging=false;
+
+  function momentum(){
+    if(Math.abs(velocity)<0.5){velocity=0;return;}
+    velocity*=0.92;
+    el.scrollTop+=velocity;
+    rafId=requestAnimationFrame(momentum);
+  }
+
+  el.addEventListener('touchstart',e=>{
+    if(rafId){cancelAnimationFrame(rafId);rafId=null;}
+    startY=e.touches[0].clientY;
+    startScroll=el.scrollTop;
+    lastY=startY;
+    lastTime=Date.now();
+    velocity=0;
+    isDragging=true;
+  },{passive:true});
+
+  el.addEventListener('touchmove',e=>{
+    if(!isDragging) return;
+    const y=e.touches[0].clientY;
+    const now=Date.now();
+    const dt=Math.max(now-lastTime,1);
+    velocity=(lastY-y)/dt*16;
+    lastY=y;
+    lastTime=now;
+    el.scrollTop=startScroll+(startY-y);
+  },{passive:true});
+
+  el.addEventListener('touchend',()=>{
+    isDragging=false;
+    if(Math.abs(velocity)>1) rafId=requestAnimationFrame(momentum);
+  },{passive:true});
+})();
+
 </script>
 </body>
 </html>
